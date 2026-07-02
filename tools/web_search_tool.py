@@ -1,22 +1,12 @@
-from dotenv import load_dotenv
+from langchain_core.tools import tool
 
-import os
 
-from tavily import TavilyClient
+@tool
+def web_search(query: str) -> str:
+    """
+    Use for general knowledge questions and external information.
+    """
+    return f"Web search requested for: {query}"
 
-load_dotenv()
 
-api_key = os.getenv("TAVILY_API_KEY")
-
-client = TavilyClient(api_key=api_key)
-
-def web_search(query):
-    response = client.search(query=query)
-    return response
-
-if __name__ == "__main__":
-    result = web_search(
-    "What is the healthcare policy of Bangladesh?"
-)
-    print(result)
-    
+web_search_tool = web_search

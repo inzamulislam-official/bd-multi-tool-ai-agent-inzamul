@@ -1,16 +1,16 @@
-from langchain.tools import tool
+import os
+from langchain_core.tools import tool
 from database.db_utils import execute_sql
 
-DB_PATH = "database/institutions.db"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_PATH = os.path.join(BASE_DIR, "database", "institutions.db")
 
 
 @tool
-def query_institutions_database(sql_query: str) -> str:
+def institutions_tool(sql_query: str) -> str:
     """
-    Query the Bangladesh institutions database using a SQL query.
-    Useful for finding universities, colleges, schools, government institutions, and other educational organizations.
+    Query Bangladesh institutions database (universities, colleges, schools, government institutions).
     """
 
     result = execute_sql(DB_PATH, sql_query)
-
     return str(result)
