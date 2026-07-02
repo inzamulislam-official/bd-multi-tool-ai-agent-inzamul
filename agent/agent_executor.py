@@ -23,16 +23,37 @@ def route_query(query: str):
 
     q = query.lower()
 
+    # Institutions
     if any(x in q for x in ["university", "college", "school", "institution"]):
-        return tools["institutions"].func(f"SELECT * FROM institutions LIMIT 10")
 
+        if "how many" in q or "count" in q:
+            sql = "SELECT COUNT(*) FROM institutions"
+        else:
+            sql = "SELECT * FROM institutions LIMIT 10"
+
+        return tools["institutions"].func(sql)
+
+    # Hospitals
     if any(x in q for x in ["hospital", "doctor", "bed"]):
-        return tools["hospitals"].func(f"SELECT * FROM hospitals LIMIT 10")
 
+        if "how many" in q or "count" in q:
+            sql = "SELECT COUNT(*) FROM hospitals"
+        else:
+            sql = "SELECT * FROM hospitals LIMIT 10"
+
+        return tools["hospitals"].func(sql)
+
+    # Restaurants
     if any(x in q for x in ["restaurant", "food", "cafe"]):
-        return tools["restaurants"].func(f"SELECT * FROM restaurants LIMIT 10")
 
-    # fallback web search
+        if "how many" in q or "count" in q:
+            sql = "SELECT COUNT(*) FROM restaurants"
+        else:
+            sql = "SELECT * FROM restaurants LIMIT 10"
+
+        return tools["restaurants"].func(sql)
+
+    # Web Search
     return tools["web"].func(query)
 
 
@@ -41,6 +62,7 @@ def agent_executor(query: str):
     Main entry function (used by main.py)
     """
     return route_query(query)
+
 
 def format_response(result):
     return f"📊 Result:\n{result}"
